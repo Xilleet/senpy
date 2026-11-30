@@ -120,7 +120,7 @@ jobs:
         # against octokit/plugin-rest-endpoint-methods.js docs and
         # multiple production workflows e.g. esp-box, actions/upload-
         # artifact#5).
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const owner = context.repo.owner;
@@ -161,14 +161,14 @@ jobs:
       - name: Configure GitHub Pages
         # Sets the Pages metadata (page_url output for the environment
         # url field above). Required before upload-pages-artifact.
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
         # Bundles site/ into the canonical `github-pages` artifact that
         # deploy-pages@v4 expects. v3 is the officially-recommended
         # stable version (GitHub blog Dec 5 2024); v5 exhibited the
         # duplicate-metadata bug on this repo.
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site/
 
@@ -177,4 +177,4 @@ jobs:
         # v4 is the officially-recommended stable version. v5 exhibited
         # the "Multiple artifacts named github-pages" intermittency
         # (actions/deploy-pages#338, #451) on this repo.
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
